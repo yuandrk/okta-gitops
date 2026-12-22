@@ -32,6 +32,19 @@ apps:
       # never will. PHISHING_RESISTANT needs FastPass or a passkey (docs/design.md).
       possession: DEVICE_BOUND
 
+  # Cloudflare Access — the sign-in Cloudflare asks for in front of homelab sites (homelabops,
+  # terraform/live/homelab/cloudflare/access.tf). Client id/secret: 1Password
+  # `cloudflare-access` and two GitHub Actions secrets of homelabops.
+  - name: Cloudflare Access
+    redirect_uris: ["https://yuandrk.cloudflareaccess.com/cdn-cgi/access/callback"]
+    issuer_mode: CUSTOM_URL
+    token_endpoint_auth_method: client_secret_post
+    groups: ["IT"]
+    signon_policy:
+      name: "Cloudflare Access Sign-On Policy"
+      description: "Managed by Terraform — password + second factor"
+      possession: DEVICE_BOUND
+
 # SAML 2.0 apps, for service providers that don't speak OIDC. The NameID is the user's
 # email. No tile unless `hide_web: false`: a SAML tile is an IdP-initiated login, which
 # the SP must accept (docs/design.md). Nothing is secret: the SP reads Okta's public
